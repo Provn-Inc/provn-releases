@@ -81,24 +81,34 @@ gh pr view "$number" -R "$product" --json title,body,mergedAt,mergeCommit,files 
   For mixed changes, describe only the customer-visible part. A badge shown to
   employers can qualify; internal review decisions do not.
 - Search `src/entries/` by feature and synonyms. Check the actual copy, not just
-  dates or titles. Group related changes for one audience. If nothing new
+  dates or titles. If nothing new
   qualifies, report the range checked and stop without an empty commit.
 
 ## 4. Write and review
 
-Create `src/entries/YYYY-MM-DD-short-unique-slug.md`. The slug must be unique
+**One entry per UTC production date.** Group all qualifying changes by date
+before writing, even across separate deployments, topics, categories or audiences.
+Check the front matter in `src/entries/` for each date. If a note already exists,
+merge new points into it without repeating earlier items or changing its URL.
+When consolidating published notes, preserve the extra URLs as redirects.
+Use one title and summary for the day, short labeled bullets for each topic,
+and the category of the main change (`improved` for a mixed roundup).
+
+Only for a date without an entry, create `src/entries/YYYY-MM-DD-short-unique-slug.md`. The slug must be unique
 across all dates because the date is stripped from `/updates/<slug>/`. Edit
 existing notes in place for corrections. Never rename a published file.
 
 ```md
 ---
-title: "Switch sections without scrolling back up"
+title: "Applicant badges, job editing, and team invitations"
 date: 2026-12-19
 category: improved
-description: "When you edit a job, the section tabs stay in view as you scroll."
+description: "Employers can spot verified applicants, switch job sections, and see which invitations are still open."
 ---
 
-- On your phone, use the menu at the top to jump to another section.
+- **Applicants:** Look for the Provn Verified badge next to an applicant’s name.
+- **Job editing:** Section tabs stay in view as you scroll.
+- **Team invitations:** Expired invitations no longer appear in the pending list.
 ```
 
 Choose `new` for a new capability, `improved` for a better experience, or
@@ -120,7 +130,8 @@ npm test && SITE_URL=https://releases.provn.co PATH_PREFIX=/ npm run build
 ```
 
 Inspect `_site/index.html`, each `_site/updates/<slug>/index.html`, and
-`_site/feed.xml` for correct copy, ordering, unique URLs, and dates. Confirm
+`_site/feed.xml` for correct copy, ordering, unique URLs, and dates. Verify
+each updated date has exactly one homepage entry and one RSS item. Confirm
 asset links start with `/assets/`, not `/provn-releases/assets/`. Stage only
 the intended files by exact path. Review `git diff --cached --check` and
 `git diff --cached`; never commit `_site`, dependencies or private research.

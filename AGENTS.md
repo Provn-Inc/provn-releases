@@ -7,7 +7,7 @@ For release checks, drafts, updates, and publication, follow the [update-release
 - Treat merged changes in `Provn-Inc/provn-monorepo` as the source of truth. Review the PR description and changed areas before writing a note; do not announce work that is only proposed, previewed, or otherwise unreleased.
 - Include changes that matter to candidates, employers, or visitors to the public site. Exclude internal Provn HQ administration, moderation/review tooling, analytics, developer workflows, and infrastructure-only changes.
 - Distinguish customer organization features from HQ-only features. Organization-facing applicant review, notes, and job administration can be public release notes; HQ-only controls and workflows cannot.
-- Group closely related customer-facing changes when that makes the update clearer. Use the date the change became available, not an assumed date; use the merged date only when it reliably reflects release.
+- Publish one combined entry per UTC production date, even across releases, audiences, and categories. Update that date’s note in place on later runs. Use the date the change became available, not an assumed date.
 
 ## Write for people, not implementers
 
