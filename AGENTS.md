@@ -1,5 +1,7 @@
 # Release notes guidance
 
+For release checks, drafts, updates, and publication, follow the [update-releases skill](.agents/skills/update-releases/SKILL.md) alongside these editorial rules.
+
 ## Choose what belongs
 
 - Treat merged changes in `Provn-Inc/provn-monorepo` as the source of truth. Review the PR description and changed areas before writing a note; do not announce work that is only proposed, previewed, or otherwise unreleased.
